@@ -24,4 +24,4 @@ NGO staff spend hours manually analyzing donation spreadsheets and writing perso
 - **Zero Hardcoded Secrets:** API keys are loaded strictly from `st.secrets` or environment variables.
 
 ## Live App Link
-- `https://your-app-name.streamlit.app` *(Replace with your deployed Streamlit Community Cloud URL)*
+- https://myaiportfolio44110765-e7jqylrg7kdcbcnwfukpge.streamlit.app/

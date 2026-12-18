@@ -34,6 +34,43 @@ def get_groq_client():
     return Groq(api_key=api_key)
 
 
+def extract_ai_text(response) -> str:
+    """Read common chat-completion response shapes without assuming one SDK wrapper."""
+    content = None
+
+    if isinstance(response, dict):
+        choices = response.get("choices")
+        if choices:
+            first = choices[0] if isinstance(choices, list) else None
+            if isinstance(first, dict):
+                message = first.get("message") or {}
+                content = message.get("content") if isinstance(message, dict) else None
+        content = content or response.get("output_text") or response.get("content")
+    else:
+        choices = getattr(response, "choices", None)
+        if choices:
+            first = choices[0]
+            message = getattr(first, "message", None)
+            content = getattr(message, "content", None) if message is not None else None
+        content = content or getattr(response, "output_text", None) or getattr(response, "content", None)
+
+    if isinstance(content, list):
+        # Some compatible providers return content blocks rather than one string.
+        parts = []
+        for block in content:
+            if isinstance(block, dict):
+                value = block.get("text")
+            else:
+                value = getattr(block, "text", None)
+            if value:
+                parts.append(str(value))
+        content = "\\n".join(parts)
+
+    if not isinstance(content, str) or not content.strip():
+        raise ValueError("The AI provider returned an empty or unsupported response format.")
+    return content.strip()
+
+
 def validate_dataframe(df: pd.DataFrame):
     if df is None or df.empty:
         return False, "The uploaded CSV file is empty. Please upload a valid donations CSV."
@@ -81,7 +118,7 @@ def generate_thank_you_letter(client: Groq, donor_ref: str, campaign_clean: str,
             temperature=0.4,
             max_tokens=300,
         )
-        draft = response.choices[0].message.content.strip()
+        draft = extract_ai_text(response)
 
         # Check that AI did not hallucinate any numbers before Python substitution
         if contains_extra_numbers(draft):
@@ -133,7 +170,7 @@ def generate_board_summary(client: Groq, summary_stats: dict):
             temperature=0.3,
             max_tokens=350,
         )
-        return response.choices[0].message.content.strip(), ""
+        return extract_ai_text(response), ""
     except Exception as e:
         return None, f"Groq API Error: {str(e)}"
 

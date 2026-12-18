@@ -1,27 +1,51 @@
-# AI-41: NGO Donation Insight & Thank-You Writer
+# Generative AI Portfolio — Shanmugapriyan S K
 
-## Problem & Dataset Source
-NGO staff spend hours manually analyzing donation spreadsheets and writing personalized donor letters while ensuring financial accuracy. This application analyzes donation records using Pandas and generates safe, personalized thank-you letters and board summaries via Groq AI.
-- **Dataset:** `data/donations.csv` (105 synthetic donation records following the required 7-column schema: `donation_id`, `donor_ref`, `campaign`, `amount`, `donated_on`, `donor_type`, `first_time`).
+**Course:** Generative AI Portfolio (T.I.M.E. Chennai)  
+**Allotted mini-project:** AI-41 — NGO Donation Insight & Thank-You Writer
 
-## AI Workflow & Prompts
-1. **CSV Validation & Pandas Analytics:** Validates required columns and calculates total donations, campaign totals, monthly trends, average gift size, and repeat-donor rate deterministically in Python/Pandas.
-2. **Placeholder-Based AI Generation:** Sends only masked donor IDs, donor type, and first-time status to Groq (`prompts/prompts.md`).
-3. **Deterministic Python Injection & Guardrail:** Verifies that the AI output contains zero unverified digits/numbers before Python injects the exact `amount` and `campaign` from the CSV.
+## About me
 
-## Model Used
-- `openai/gpt-oss-20b` via the Groq API.
+I am learning to build practical applications with programming and Generative AI. This portfolio records my prompt-engineering exercises, AI-assisted coding, productivity examples, mini-project work, and reflections.
 
-## Test Results Summary
-- Executed 10 test scenarios documented in [`test-log.md`](test-log.md), covering schema validation, first-time vs. repeat donor tones, bulk ZIP downloads, board summaries, a very large corporate donation (`INR 2,500,000`), and a missing campaign edge case. All 10 tests passed.
+## Skills demonstrated
 
-## Prompt Improvement & Re-Test
-- Tightened the system prompt to forbid all digits, percentages, and statistics in the LLM response and enforce `[DONOR_ID]`, `[AMOUNT]`, and `[CAMPAIGN]` placeholders. Re-testing confirmed zero false number hallucinations.
+- Python fundamentals and application development
+- Pandas data cleaning and analysis
+- Streamlit application development
+- Prompt design and iterative prompt improvement
+- Using an LLM API (Groq) from Python
+- CSV validation and deterministic data processing
+- Responsible AI practices: privacy masking, output checks, and human review
+- GitHub-based project documentation
 
-## Responsible AI Checks
-- **Privacy:** Only masked donor IDs (`D-001`, etc.) are sent in prompts; no personal names, emails, or real donor data are used.
-- **No Overstated Impact:** Prompts explicitly prohibit promising or inventing impact figures (e.g., number of beneficiaries helped).
-- **Zero Hardcoded Secrets:** API keys are loaded strictly from `st.secrets` or environment variables.
+## Portfolio checklist
 
-## Live App Link
-- `https://your-app-name.streamlit.app` *(Replace with your deployed Streamlit Community Cloud URL)*
+| Requirement | Portfolio evidence |
+|---|---|
+| README with name, course, skills | This page |
+| Five prompt templates with before/after and score | [Prompt engineering examples](MiniProject/prompts/prompts.md) |
+| AI coding: code, bug found, and fix | [AI coding exercise](AI_CODING_EXERCISE.md) and committed change in `MiniProject/app.py` |
+| Productivity: summary, email, slide outline | [Productivity samples](PRODUCTIVITY_SAMPLES.md) |
+| Individual AI mini-project | [AI-41 mini-project](MiniProject/README.md) |
+| Reflection | [My reflection](REFLECTION.md) |
+
+## Individual mini-project — AI-41
+
+**NGO Donation Insight & Thank-You Writer**
+
+The app reads donation records from CSV, validates the required fields, calculates fundraising metrics with Pandas, and uses Groq-hosted language models to draft donor thank-you letters and board summaries. Python remains responsible for financial calculations and inserting verified donation amounts. Donor references are masked in AI prompts.
+
+- [Application source](MiniProject/app.py)
+- [Project documentation](MiniProject/README.md)
+- [Prompt templates](MiniProject/prompts/prompts.md)
+- [Test log](MiniProject/test-log.md)
+- [Project documentation PDF](MiniProject/MiniProjectDocumentation.pdf)
+- **Live app:** https://myaiportfolio44110765-e7jqylrg7kdcbcnwfukpge.streamlit.app/
+
+## Test and evaluation note
+
+The evaluator's report dated 16–17 Dec 2026 says the application opens without errors. The AI response could not be confirmed because the tester's stand-in AI response did not match the expected format; the report explicitly says this was not marked against the project. This portfolio does not claim that the evaluator confirmed the AI reply.
+
+## Repository
+
+https://github.com/om292/my_ai_portfolio_44110765

@@ -20,6 +20,11 @@ REQUIRED_COLUMNS = [
 
 MODEL_NAME = "openai/gpt-oss-20b"
 
+# Resolve bundled data relative to this script so Streamlit Cloud works even
+# when the app entry point is MiniProject/app.py and the working directory is the repo root.
+APP_DIR = os.path.dirname(os.path.abspath(__file__))
+SAMPLE_CSV_PATH = os.path.join(APP_DIR, "data", "donations.csv")
+
 
 def get_groq_client():
     api_key = None
@@ -180,7 +185,8 @@ st.caption("AI-41 Mini-Project | Powered by Streamlit, Pandas & Groq API")
 
 # Sidebar: Data Upload & API Status
 st.sidebar.header("1. Data Source")
-use_sample = st.sidebar.checkbox("Load default sample dataset (data/donations.csv)", value=True)
+use_sample = st.sidebar.checkbox("Use the included sample donations.csv", value=True)
+st.sidebar.caption("The sample dataset is loaded automatically. Uncheck this box to remove it, or upload your own CSV to use different data.")
 uploaded_file = st.sidebar.file_uploader("Or upload your own donations.csv", type=["csv"])
 
 client = get_groq_client()
@@ -195,10 +201,10 @@ if uploaded_file is not None:
         df = pd.read_csv(uploaded_file)
     except Exception as e:
         st.error(f"Could not read CSV file: {e}")
-elif use_sample and os.path.exists("data/donations.csv"):
-    df = pd.read_csv("data/donations.csv")
+elif use_sample and os.path.isfile(SAMPLE_CSV_PATH):
+    df = pd.read_csv(SAMPLE_CSV_PATH)
 else:
-    st.info("Please upload a CSV file or check the box to load the sample dataset.")
+    st.info("The sample dataset is disabled. Check the sample dataset box or upload your own CSV file.")
 
 if df is not None:
     is_valid, err_msg = validate_dataframe(df)

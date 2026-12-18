@@ -169,9 +169,21 @@ if df is not None:
         st.error(err_msg)
         st.stop()
 
-    # Clean & prepare data with Pandas
+    # Clean & prepare data with Pandas.
+    # Invalid/missing amounts must not silently become zero: that would understate donations.
     df = df.copy()
-    df["amount"] = pd.to_numeric(df["amount"], errors="coerce").fillna(0.0)
+    numeric_amounts = pd.to_numeric(df["amount"], errors="coerce")
+    invalid_amount_rows = numeric_amounts[numeric_amounts.isna()].index.tolist()
+    if invalid_amount_rows:
+        display_rows = ", ".join(str(index + 2) for index in invalid_amount_rows[:10])
+        suffix = " (showing first 10)" if len(invalid_amount_rows) > 10 else ""
+        st.error(
+            "The amount column contains blank or non-numeric values on CSV row(s): "
+            f"{display_rows}{suffix}. Correct these values and upload the file again. "
+            "No fundraising totals were calculated."
+        )
+        st.stop()
+    df["amount"] = numeric_amounts
     df["campaign_clean"] = df["campaign"].fillna("General Fund").astype(str).str.strip()
     df.loc[df["campaign_clean"] == "", "campaign_clean"] = "General Fund"
     df["donated_on_dt"] = pd.to_datetime(df["donated_on"], errors="coerce")

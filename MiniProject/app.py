@@ -64,7 +64,7 @@ def extract_ai_text(response) -> str:
                 value = getattr(block, "text", None)
             if value:
                 parts.append(str(value))
-        content = "\\n".join(parts)
+        content = "\n".join(parts)
 
     if not isinstance(content, str) or not content.strip():
         raise ValueError("The AI provider returned an empty or unsupported response format.")
